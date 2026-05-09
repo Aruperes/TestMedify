@@ -1,4 +1,4 @@
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
     @csrf
     @if($method == 'edit')
     <div class="form-group">
@@ -23,6 +23,13 @@
     </div>
 
     @php $selected = $item->supplier ?? ''; @endphp
+    <div class="form-group">
+        <label>Foto Barang</label>
+        <input type="file" class="form-control" name="foto_file" accept="image/*">
+        @if(!empty($item->foto))
+            <small>Foto saat ini: {{ $item->foto }}</small>
+       @endif
+    </div>
     <div class="form-group">
         <label>Supplier</label>
         <select class="form-control" required name="supplier">

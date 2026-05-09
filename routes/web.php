@@ -31,3 +31,11 @@ Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsControl
 
 
 Route::get('/master-items/update-random-data', [App\Http\Controllers\MasterItemsController::class, 'updateRandomData']);
+Route::get('/master-items/export-excel', [App\Http\Controllers\MasterItemsController::class, 'exportExcel']);
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/kategori', [App\Http\Controllers\KategoriController::class, 'index']);
+    Route::get('/kategori/{id}', [App\Http\Controllers\KategoriController::class, 'show']);
+    Route::get('/kategori/export-pdf/{id}', [App\Http\Controllers\KategoriController::class, 'exportPdf']);
+    
+});

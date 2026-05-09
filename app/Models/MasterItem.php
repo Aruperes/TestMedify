@@ -4,10 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MasterItem extends Model
 {
     use HasFactory;
-    use SoftDeletes;
+
+    protected $fillable = ['kode', 'nama', 'jenis', 'harga_beli', 'laba', 'supplier', 'foto'];
+
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'kategori_master_item', 'master_item_id', 'kategori_id');
+    }
 }
